@@ -36,7 +36,8 @@
       messagesDiv.scrollTop = messagesDiv.scrollHeight;
 
       // Send request to backend
-      let response = await fetch(`http://127.0.0.1:8000/chat/?user_input=${userText}`);
+      let response = await fetch("https://ai-bot.onrender.com/chat/?user_input=" + encodeURIComponent(userText))
+;
       let data = await response.json();
 
       // Display bot response
