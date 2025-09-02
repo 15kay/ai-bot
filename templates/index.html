@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Chat</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; }
+    #chatbox { width: 400px; margin: 50px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px #aaa; }
+    #messages { height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
+    .user { text-align: right; color: blue; }
+    .bot { text-align: left; color: green; }
+    input { width: 75%; padding: 10px; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <h2>AI Agent</h2>
+    <div id="messages"></div>
+    <input type="text" id="userInput" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      let inputField = document.getElementById("userInput");
+      let userText = inputField.value;
+      if (!userText) return;
+
+      // Display user message
+      let messagesDiv = document.getElementById("messages");
+      messagesDiv.innerHTML += `<div class='user'>You: ${userText}</div>`;
+      // Clear input
+      inputField.value = "";
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+      // Send request to backend
+      let response = await fetch(`http://127.0.0.1:8000/chat/?user_input=${userText}`);
+      let data = await response.json();
+
+      // Display bot response
+      messagesDiv.innerHTML += `<div class='bot'>Bot: ${data.response}</div>`;
+
+      // Clear input
+      inputField.value = "";
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script>
+</body>
+</html>
